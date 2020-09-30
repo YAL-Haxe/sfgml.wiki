@@ -22,13 +22,13 @@ Can be set manually when targeting a `.gml` file; is automatically set when targ
 ### -D sfgml_modern
 Indicates that we are targeting GMS≥2.3.
 
-
+You can also check for this in your code as `#if sfgml.modern`.
 
 ## Names
 
 ### -D sfgml-main=name
 
-For GMS<2.3, sets the name of the "entry point" function
+For GMS&lt;2.3, sets the name of the "entry point" function
 (the one that will be initializing globals before calling your actual `main`).
 
 ### -D sfgml-trace=name
@@ -42,17 +42,77 @@ This is necessary since as of 2.3 macros and resource names can shadow local var
 ### -D sfgml-field-prefix=prefix
 Most noticeable in GMS≥2.3, the aforementioned shadowing issue also applies to `obj.field` access.
 
-As a radical measure, this will prefix 
+As a radical measure, this will prefix every `.field` with the given prefix to avoid collisions.
+
+### -D sfgml-snake-case
+Forces all non-`@:native`/`@:expose` types to be in snake_case convention (also see `@:snakeCase`).
+
+
 
 ## Documentation/hinting
 
-### -D sfgml-gmx-doc=bool
-Whether to include JSDoc even when generating an extension
-(read: the user won't be able to see it inside the official IDE)
+### -D sfgml-header=string
+Includes a custom comment-header in the output, usually used for copyright/version information.
+`\n` will be replaced by line breaks.
 
 ### -D sfgml-timestamp=bool
-Whether to include a timestamp and processing time in the output's header (default: true)
+Whether to include a timestamp and processing time in the output's header (default: true).
+
+
+### -D sfgml-gmx-doc=bool
+Whether to expose @:doc functions in the extension.
+
+### -D sfgml-gmx-macro-doc=bool
+Whether to include additional extension macros with documentation text where available
+```
+a_macro
+a_macro /* doc text */
+```
+this somewhat improves auto-completion in GMS1, but may cause compilation errors on some platforms.
+
+### -D fgml-no-code-doc=bool
+Whether to omit JSDoc comments from output (default: false).
+
+### -D sfgml-arg-types=bool
+Whether to include argument types in JSDoc - `func(a:int, b:int)` as opposed to `func(a, b)` (default: true).
+
+
+
 
 ## Structure
 
-<a whole lot more to do>
+### -D sfgml_linear
+In GMS≥2.3, forces types to be array-based (as was pre-2.3) by default rather than struct-based.
+
+This can be overridden on per-type basis using `@:gml.linear` and `@:gml.struct`.
+
+### -D sfgml_dot_static=bool
+In GMS≥2.3, static fields are placed on the type object by default (`MyType.myField`).
+
+Setting this def to `false` uses a pre-2.3 schema (`MyType_myField`).
+
+This can be overridden on per-type basis using `@:gml.dot_static` and `@:gml.flat_static`.
+
+### -D sfgml-dyn-methods=bool
+Whether to treat all methods in array-based types as dynamic.
+
+Saves from marking them by hand, but has some minor performance impact.
+
+
+### -D sfgml-field-names=bool
+Allocates additional indexes for array-based types to hold names of each field (default: false).
+
+Makes it easier to look at these in the debugger.
+
+### -D sfgml-print-if=gml_code
+Wraps every single function implementation/static initializer in the given condition.
+
+When used with a macro name, can be used to strip out Haxe-generated code depending on configuration.
+
+### -D sfgml-hint-var-types=bool
+Whether to include type hints after local variables `var a/*:int*/` (default: false).
+
+### -D sfgml-legacy-meta=bool
+Whether to store type metadata in array-based types as a second row (`val[1,0]`)
+instead of prefix-item in the first row (`val[0]`).
+This is only included for backwards compatibility and will cause issues when trying to import code to GMS≥2.3 / attempts to target HTML5 in GMS≥2.2 (default: false).
