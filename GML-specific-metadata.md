@@ -1,31 +1,53 @@
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
-
 ## Naming and export
 
 ### @:doc <type|field>
+Marks a type/field as intended for access from generated code.
+
+When marking a type, members are marked automatically (unless they have `@:noDoc`)
+
+When targeting an extension, this makes sure that the field will be shown in auto-completion and generally good to access.
 
 ### @:noDoc <type|field>
+Opposite of `@:doc` - marks a type/field to not be marked even if it would be otherwise
+(e.g. a field in a `@:doc` type).
 
 ### @:native("name") <type|field>
+Overrides the name for a field in generated code.
+
+When used on a type, also overrides the package.
 
 ### @:expose("name") <type|static field>
+Makes the type/field accessible under specified name.
+
+This allows fields to override access path of their parent class (much like in Haxe-JS).
 
 ### @:docName("name") <type>
 Customizes the name of the type that will appear in documentation (e.g. TypeName in `func(v:TypeName)➜TypeName`).
 
 ### @:remove <type|field>
+Omits a type or a field implementation from output.
 
-### @:snakeCase
+### @:snakeCase <type>
+Forces a type and its members to be in snake_case naming convention, so `MyClass.myField` becomes `my_class_my_field` or `my_class.my_field`.
+
+Use of `@:native` and `@:expose` takes precedence over this mechanism.
 
 ## Structure
 
 ### @:gml.keep.new <class>
-When not using structs, separates `function new` implementation from constructor-function even if the class has no children.
+When not using structs, separates `function new` implementation from the constructor-function even if not necessary (class has no children).
+
+### @:gml.linear <type>
+In ≥2.3, forces a type to be array-based without using `-D sfgml_linear`.
+
+This can also be handy for "flat" externs since `me.greet("hi!")` will be compiled to `MyType_greet(me, "hi!")`.
+
+### @:gml.struct <type>
+In ≥2.3, forces a type to be struct-based even if you are using `-D sfgml_linear`.
 
 ### @:gml.dot_static <type>
-
+In ≥2.3, forces a type to use `Type.field` for statics even if `-D sfgml_dot_static` is `false`.
 
 ### @:gml.flat_static <type>
 
-<a whole lot more to do>
+In ≥2.3, forces a type to use `Type_field` for statics even if `-D sfgml_dot_static` is `true`.
