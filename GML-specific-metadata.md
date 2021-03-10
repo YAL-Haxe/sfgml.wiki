@@ -32,6 +32,11 @@ Forces a type and its members to be in snake_case naming convention, so `MyClass
 
 Use of `@:native` and `@:expose` takes precedence over this mechanism.
 
+### @:gml.regionName("name") <type>
+Changes the label on `#region name` (GMS2) or `//{ name` (GMS1) when enabled via `-D debug` or `-D sf-hint-folds`.
+
+Primarily handy for `-D sfgml-split`, but can also be used to include a small comment for the type.
+
 ## Structure
 
 ### @:gml.keep.new <class>
