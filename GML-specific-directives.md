@@ -116,3 +116,24 @@ Whether to include type hints after local variables `var a/*:int*/` (default: fa
 Whether to store type metadata in array-based types as a second row (`val[1,0]`)
 instead of prefix-item in the first row (`val[0]`).
 This is only included for backwards compatibility and will cause issues when trying to import code to GMS≥2.3 / attempts to target HTML5 in GMS≥2.2 (default: false).
+
+### -D sfgml-split=path
+When targeting a 2.3 script, this option allows to split the code across multiple scripts.
+
+This can improve readability and IDE performance when viewing/debugging the scripts.  
+To prevent side effects, init code will continue to reside in the "entrypoint" script.
+
+The path is relative to project directory and should point to a file with `package.className->scriptName` pairs
+(package.className being the same as what would show up in `#region` title in debug builds; can be overriden using `@:gml.regionName("new_name")`).
+
+Target split-scripts should already exist in the project to be overwritten.
+
+Examples:
+```js
+// This line does not have an arrow and is ignored
+my.class->scr_myClass
+my.enum->scr_myEnum // this comment will be exported to the script
+// spaces around names/arrow will be auto-trimmed
+MyEnumTools -> scr_myEnum // will be appended to the same script as above (no warranties on order)
+my.pkg.*->scr_myPkg // will export everything starting with `my.pkg.` to scr_myPkg
+```
