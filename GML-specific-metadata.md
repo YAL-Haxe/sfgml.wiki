@@ -83,3 +83,6 @@ instead of `new pkg_Type()` in a struct-based extern type.
 
 ### @:gml.struct_new \<type>
 Uses struct constructor invocation (`new pkg_Type()`) in an otherwise linear extern type.
+
+### @:dsMap \<typedef>
+Indicates that an anonymous structure described by a typedef is a `ds_map` and should be accessed as `obj[?"key"]` instead of `obj.key`.
