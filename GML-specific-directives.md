@@ -1,4 +1,6 @@
 
+Note: `-` and `_` are interchangeable in compiler directives
+
 ## General
 
 ### -D sfgml_version=ver
@@ -70,13 +72,20 @@ a_macro /* doc text */
 ```
 this somewhat improves auto-completion in GMS1, but may cause compilation errors on some platforms.
 
-### -D fgml-no-code-doc=bool
+### -D sfgml-no-code-doc=bool
 Whether to omit JSDoc comments from output (default: false).
 
 ### -D sfgml-arg-types=bool
 Whether to include argument types in JSDoc - `func(a:int, b:int)` as opposed to `func(a, b)` (default: true).
 
+## Formatting
 
+
+### -D sfgml_spaces
+Uses (4) spaces instead of tabs for indentation.
+
+### -D sfgml-verbose-brackets
+Uses `{}` in places where it's usually optional (such as around an if-block containing a single statement).
 
 
 ## Structure
@@ -98,7 +107,6 @@ Whether to treat all methods in array-based types as dynamic.
 
 Saves from marking them by hand, but has some minor performance impact.
 
-
 ### -D sfgml-field-names=bool
 Allocates additional indexes for array-based types to hold names of each field (default: false).
 
@@ -108,6 +116,25 @@ Makes it easier to look at these in the debugger.
 Wraps every single function implementation/static initializer in the given condition.
 
 When used with a macro name, can be used to strip out Haxe-generated code depending on configuration.
+
+### -D sfgml-keep-local-functions
+Given
+```haxe
+static function one() {
+	var two = function() { trace("two!"); }
+}
+```
+this will move `two` into a separate function, as if you wrote:
+```haxe
+static function one_lf() {
+	trace("two!");
+}
+static function one() {
+	var two = one_lf;
+}
+```
+This is the default behaviour when targeting GMS 2.2 or older,
+where there are no function literals.
 
 ### -D sfgml-hint-var-types=bool
 Whether to include type hints after local variables `var a/*:int*/` (default: false).
@@ -137,3 +164,18 @@ my.enum->scr_myEnum // this comment will be exported to the script
 MyEnumTools -> scr_myEnum // will be appended to the same script as above (no warranties on order)
 my.pkg.*->scr_myPkg // will export everything starting with `my.pkg.` to scr_myPkg
 ```
+
+
+
+## API
+
+### -D sfgml_native_bytes
+Uses GML buffers in place of `haxe.io.Bytes`. Note that this adds a `destroy()` method that must be called to free the memory.
+
+### -D sfgml_native_stringbuf
+Uses GML buffers for `StringBuf`. This is faster, but:
+1. `toString()` can only be called once per buffer.
+2. `toString()` _must_ be called to free up memory.
+
+Most uses of `StringBuf` adhere to these rules, but it is a thing to keep in mind.
+
